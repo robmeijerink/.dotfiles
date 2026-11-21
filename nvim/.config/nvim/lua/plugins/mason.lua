@@ -32,6 +32,7 @@ return {
                 -- PHP
                 "intelephense",
                 "phpstan",
+                "phpcbf",
                 "php-debug-adapter",
 
                 -- Frontend (Vue/JS)

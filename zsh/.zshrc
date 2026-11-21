@@ -12,21 +12,6 @@ if [[ "$OSTYPE" == "linux-gnu"* && -d "/home/linuxbrew/.linuxbrew" ]]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
-# Pre-init asdf
-if [ -f "$HOME/.asdf/asdf.sh" ]; then
-    ASDF_SH="$HOME/.asdf/asdf.sh"
-elif [ -f "/opt/homebrew/opt/asdf/libexec/asdf.sh" ]; then
-    ASDF_SH="/opt/homebrew/opt/asdf/libexec/asdf.sh"
-elif [ -f "/home/linuxbrew/.linuxbrew/opt/asdf/libexec/asdf.sh" ]; then
-    ASDF_SH="/home/linuxbrew/.linuxbrew/opt/asdf/libexec/asdf.sh"
-fi
-
-if [[ -n "$ASDF_SH" ]]; then
-    . "$ASDF_SH"
-    # Inject completions before compinit
-    [[ -n "$ASDF_DIR" ]] && fpath=(${ASDF_DIR}/completions $fpath)
-fi
-
 # --- 2. Plugin Manager (Zap) ---
 [ -f "$HOME/.local/share/zap/zap.zsh" ] && source "$HOME/.local/share/zap/zap.zsh"
 
@@ -69,11 +54,6 @@ setopt HIST_REDUCE_BLANKS
 
 # Source .profile for any legacy environment variables
 [ -r "$HOME/.profile" ] && source "$HOME/.profile"
-
-# --- 6. Version Managers & Logic ---
-if command -v fnm &> /dev/null; then
-    eval "$(fnm env --use-on-cd)"
-fi
 
 # FZF initialization (Modern way)
 if command -v fzf >/dev/null 2>&1; then

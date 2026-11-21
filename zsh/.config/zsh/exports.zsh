@@ -70,9 +70,9 @@ if command -v zoxide &> /dev/null; then
     eval "$(zoxide init zsh)"
 fi
 
-# FNM: Fast Node Manager
-if command -v fnm &> /dev/null; then
-    eval "$(fnm env --use-on-cd)"
+# mise: replaces nvm, fnm etc.
+if command -v mise &> /dev/null; then
+    eval "$(mise activate zsh)"
 fi
 
 # --- 7. Pager & Documentation ---
