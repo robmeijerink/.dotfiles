@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Claude Code hook (Stop / Notification): flag the tmux tab via a bell and
+# show a macOS notification.
+input=$(cat)
+
+event=$(printf '%s' "$input" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("hook_event_name",""))' 2>/dev/null)
+msg=$(printf '%s' "$input" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("message",""))' 2>/dev/null)
+
+where=""
+if [ -n "$TMUX" ] && [ -n "$TMUX_PANE" ]; then
+  tty=$(tmux display-message -p -t "$TMUX_PANE" '#{pane_tty}')
+  [ -n "$tty" ] && printf '\a' > "$tty"
+  where=$(tmux display-message -p -t "$TMUX_PANE" '#S:#W')
+fi
+
+if [ "$(uname)" = Darwin ]; then
+  if [ "$event" = Stop ]; then body="Klaar"; else body="${msg:-Wacht op input}"; fi
+  [ -n "$where" ] && body="$body ($where)"
+  osascript - "$body" <<'AS' >/dev/null 2>&1
+on run argv
+  display notification (item 1 of argv) with title "Claude Code" sound name "Glass"
+end run
+AS
+fi
+exit 0
