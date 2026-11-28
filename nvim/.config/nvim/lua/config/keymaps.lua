@@ -38,6 +38,8 @@ map('v', 'J', ":m '>+1<CR>gv=gv", opts) -- Move selection down
 map('v', 'K', ":m '<-2<CR>gv=gv", opts) -- Move selection up
 map('i', '<A-j>', '<Esc>:move .+1<CR>==gi', opts)
 map('i', '<A-k>', '<Esc>:move .-2<CR>==gi', opts)
+map('i', ';;', '<Esc>A;<Esc>', opts) -- Trailing ; at end of line
+map('i', ',,', '<Esc>A,<Esc>', opts) -- Trailing , at end of line
 map('x', '<leader>p', '"_dP', opts) -- Paste without losing register
 map('n', '<leader>y', '"+y', opts)  -- System clipboard yank
 map('v', '<leader>y', '"+y', opts)
