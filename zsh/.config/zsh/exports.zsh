@@ -14,7 +14,11 @@ fi
 # --- 2. Homebrew / Linuxbrew Initialization ---
 if [[ -d "/home/linuxbrew/.linuxbrew" ]]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+elif [[ -x "/opt/homebrew/bin/brew" ]]; then
+    # macOS Apple Silicon
+    eval "$(/opt/homebrew/bin/brew shellenv)"
 elif [[ -x "/usr/local/bin/brew" ]]; then
+    # macOS Intel
     eval "$(/usr/local/bin/brew shellenv)"
 fi
 
@@ -41,6 +45,16 @@ SYSTEM_TYPE=$(/usr/bin/uname -s)
 case "$SYSTEM_TYPE" in
     Darwin)
         path=("$HOME/.composer/vendor/bin" $path)
+        # Homebrew (Apple Silicon lives outside /usr/local) and the keg-only
+        # database clients (psql, mysql), which Homebrew does not link.
+        if [[ -n "$HOMEBREW_PREFIX" ]]; then
+            path=(
+                "$HOME/.composer/vendor/bin" "$HOME/.local/bin" "$HOME/.local/scripts" "$HOME/.cargo/bin" "$HOME/go/bin"
+                "$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin"
+                "$HOMEBREW_PREFIX/opt/libpq/bin" "$HOMEBREW_PREFIX/opt/mysql-client/bin"
+                $path
+            )
+        fi
         ;;
     Linux)
         path=("$HOME/.config/composer/vendor/bin" $path)
