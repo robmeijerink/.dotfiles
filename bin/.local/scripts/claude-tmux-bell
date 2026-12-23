@@ -3,8 +3,8 @@
 # show a macOS notification.
 input=$(cat)
 
-event=$(printf '%s' "$input" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("hook_event_name",""))' 2>/dev/null)
-msg=$(printf '%s' "$input" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("message",""))' 2>/dev/null)
+event=$(printf '%s' "$input" | /usr/bin/jq -r '.hook_event_name // ""' 2>/dev/null)
+msg=$(printf '%s' "$input" | /usr/bin/jq -r '.message // ""' 2>/dev/null)
 
 where=""
 if [ -n "$TMUX" ] && [ -n "$TMUX_PANE" ]; then
