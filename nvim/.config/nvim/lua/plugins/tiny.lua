@@ -3,7 +3,15 @@
 -- =========================================================
 return {
     -- Tim Pope Essentials
-    { "tpope/vim-sleuth",                       event = "VeryLazy" }, -- Auto-detect indent (spaces / tabs)
+    -- Auto-detect indent (spaces / tabs), except in PHP and Blade: their formatters always write 4 spaces.
+    {
+        "tpope/vim-sleuth",
+        event = "VeryLazy",
+        init = function()
+            vim.g.sleuth_php_heuristics = 0
+            vim.g.sleuth_blade_heuristics = 0
+        end,
+    },
     { "tpope/vim-repeat",                       event = "VeryLazy" },
     { "tpope/vim-eunuch",                       cmd = { "Rename", "SudoWrite", "Delete", "Chmod" } },
 
