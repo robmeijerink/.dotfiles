@@ -19,3 +19,8 @@ preset = "laravel"
 "phpdoc/no-package" = "error"
 "phpdoc/no-useless-inheritdoc" = "error"
 "classes/prefer-self-in-final" = "error"
+
+# Neovim's linter: PHPStan's level 0 (what PHPStan runs without a config), so old Laravel apps, where the Larastan
+# checks are off, don't light up with Eloquent's magic properties.
+[analyse]
+preset = "phpstan/level_0"
