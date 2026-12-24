@@ -46,7 +46,8 @@ return {
             -- 1. Pun with the project's pun.toml, run from that folder (Pun doesn't search upward). `check --fix`
             --    applies the format and lint fixes, as Pint does (`format` alone keeps unused imports).
             -- 2. Pint, in a project that has it: Pun doesn't read pint.json, and the project's Pint version decides.
-            -- 3. Pun with ~/.dotfiles/codestyle/php/pun.toml (PSR-12, short arrays), unless there is a pint.json.
+            -- 3. Pun with ~/.dotfiles/codestyle/php/pun.toml (Pint's default, the laravel preset), unless there is a
+            --    pint.json.
             pun = {
                 command = pun_command,
                 args = { "check", "--fix", "--stdin-filename", "$FILENAME", "-" },

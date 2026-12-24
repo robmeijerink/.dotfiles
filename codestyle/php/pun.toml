@@ -1,12 +1,21 @@
-# Rob's PHP style for a project without a pun.toml or Pint: PSR-12 with short arrays
+# Pint's default (the laravel preset, no pint.json), written by `pun migrate` (Pun 0.5.0): Pun formats a project
+# without a pun.toml or Pint the way Pint would.
 [format]
-preset = "psr12"
+preset = "laravel"
 
-[format.rules]
-"arrays/syntax" = "short"
-# Spaces around `.`, and no blank line after `{`, before `}` or between imports.
-"operators/concat-spacing" = "one"
-"whitespace/no-extra-blank-lines" = { tokens = ["extra", "curly-brace-block", "use"] }
-# A space after a comma in an array, none before a semicolon, as the Laravel style does.
-"arrays/space-after-comma" = true
-"statements/no-space-before-semicolon" = true
+[lint.rules]
+"refactor/rename-phpdoc-tag" = "error"
+"functions/no-unused-closure-use" = "error"
+"style/no-alias-function" = "error"
+"statements/no-empty" = "error"
+"phpdoc/no-superfluous-tags" = { allow-mixed = true, allow-unused-params = true }
+"functions/no-unreachable-default-argument-value" = "error"
+"imports/no-unused" = "error"
+"control-flow/no-useless-return" = "error"
+"style/require-ordered-traits" = "error"
+"phpunit/require-method-casing" = { case = "snake-case" }
+"phpunit/require-protected-setup" = "error"
+"phpdoc/no-access" = "error"
+"phpdoc/no-package" = "error"
+"phpdoc/no-useless-inheritdoc" = "error"
+"classes/prefer-self-in-final" = "error"
