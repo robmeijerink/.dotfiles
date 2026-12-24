@@ -74,4 +74,8 @@ if command -v rustup >/dev/null; then
     rustup component add rust-analyzer
 fi
 
+# 7. Keep Claude Code's autoMode block (describes local projects) out of this public repo
+git config filter.claude-settings.clean 'jq "del(.autoMode)"'
+git config filter.claude-settings.required true
+
 echo "OK: Dotfiles synchronized for $OSTYPE."
