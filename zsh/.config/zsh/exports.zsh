@@ -30,6 +30,7 @@ path=(
     "$HOME/.local/bin"
     "$HOME/.local/scripts"
     "$HOME/.cargo/bin"
+    "$HOME/.pun/bin"
     "$HOME/go/bin"
     "/usr/local/go/bin"
     "/usr/local/bin"
@@ -49,7 +50,7 @@ case "$SYSTEM_TYPE" in
         # database clients (psql, mysql), which Homebrew does not link.
         if [[ -n "$HOMEBREW_PREFIX" ]]; then
             path=(
-                "$HOME/.composer/vendor/bin" "$HOME/.local/bin" "$HOME/.local/scripts" "$HOME/.cargo/bin" "$HOME/go/bin"
+                "$HOME/.composer/vendor/bin" "$HOME/.local/bin" "$HOME/.local/scripts" "$HOME/.cargo/bin" "$HOME/.pun/bin" "$HOME/go/bin"
                 "$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin"
                 "$HOMEBREW_PREFIX/opt/libpq/bin" "$HOMEBREW_PREFIX/opt/mysql-client/bin"
                 $path
