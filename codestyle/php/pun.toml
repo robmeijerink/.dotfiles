@@ -1,0 +1,12 @@
+# Rob's PHP style for a project without a pun.toml or Pint: PSR-12 with short arrays
+[format]
+preset = "psr12"
+
+[format.rules]
+"arrays/syntax" = "short"
+# Spaces around `.`, and no blank line after `{`, before `}` or between imports.
+"operators/concat-spacing" = "one"
+"whitespace/no-extra-blank-lines" = { tokens = ["extra", "curly-brace-block", "use"] }
+# A space after a comma in an array, none before a semicolon, as the Laravel style does.
+"arrays/space-after-comma" = true
+"statements/no-space-before-semicolon" = true
