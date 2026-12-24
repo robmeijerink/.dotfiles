@@ -1,0 +1,12 @@
+# PHPantom, Neovim's PHP language server, in every project. A project's own .phpantom.toml overrides it key by key.
+
+# nvim-lint runs PHPStan and Pun (nvim/.config/nvim/lua/plugins/linting.lua), and PHPCS isn't used: don't run them here.
+[phpstan]
+command = ""
+
+[phpcs]
+command = ""
+
+# conform.nvim formats PHP with Pun or Pint (lua/plugins/conform.lua).
+[formatting]
+enabled = false

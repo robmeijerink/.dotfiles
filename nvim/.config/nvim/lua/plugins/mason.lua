@@ -30,7 +30,7 @@ return {
                 "delve",
 
                 -- PHP
-                "intelephense",
+                "phpantom_lsp",
                 "phpstan",
                 "php-debug-adapter",
 

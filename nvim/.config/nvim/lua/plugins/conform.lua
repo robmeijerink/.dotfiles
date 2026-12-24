@@ -7,7 +7,7 @@ local function pun_command(self, ctx)
     return require("conform.util").find_executable({ "vendor/bin/pun", "~/.pun/bin/pun" }, "pun")(self, ctx)
 end
 
--- Without a formatter, fall back to the LSP, except in PHP: intelephense would format in its own style.
+-- Without a formatter, fall back to the LSP, except in PHP: the language server would format in its own style.
 local function lsp_format(bufnr)
     return vim.bo[bufnr].filetype == "php" and "never" or "fallback"
 end
