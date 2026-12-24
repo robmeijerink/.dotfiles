@@ -1,11 +1,10 @@
 {
-  "model": "opusplan",
-  "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
-  "theme": "dark",
+  "includeCoAuthoredBy": false,
+  "model": "opusplan",
   "hooks": {
     "Stop": [
       {
@@ -28,5 +27,28 @@
         ]
       }
     ]
-  }
+  },
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "phpantom@phpantom": true
+  },
+  "extraKnownMarketplaces": {
+    "phpantom": {
+      "source": {
+        "source": "github",
+        "repo": "PHPantom-dev/phpantom_claude"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "theme": "dark"
 }
